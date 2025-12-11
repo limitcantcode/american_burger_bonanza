@@ -10,7 +10,7 @@ VELOCITY = 80 / 0.25
 pygame.init()
 pygame.mixer.init()
 
-pygame.mixer.music.load(r"assets\ES_Freezing Hands Meet Piano - Harry Edvino.mp3")
+pygame.mixer.music.load(os.path.join("assets","ES_Freezing Hands Meet Piano - Harry Edvino.mp3"))
 pygame.mixer.music.set_volume(0.3)
 pygame.mixer.music.play(loops=-1)
 
@@ -35,7 +35,7 @@ def load_limit_img(filepath):
     img = pygame.transform.scale_by(img, 0.1)
     return img
 
-LIMIT_IMAGES_RAW = [[r"assets\close_up.png",r"assets\open_up.png"],[r"assets\close_down.png",r"assets\open_down.png"],[r"assets\close_left.png",r"assets\open_left.png"],[r"assets\close_right.png",r"assets\open_right.png"]]
+LIMIT_IMAGES_RAW = [[os.path.join("assets","close_up.png"),os.path.join("assets","open_up.png")],[os.path.join("assets","close_down.png"),os.path.join("assets","open_down.png")],[os.path.join("assets","close_left.png"),os.path.join("assets","open_left.png")],[os.path.join("assets","close_right.png"),os.path.join("assets","open_right.png")]]
 limit_imgs = list()
 for direction in LIMIT_IMAGES_RAW:
     next_imgs = list()
@@ -47,7 +47,7 @@ next_open_timer = 0
 open_state = 0
 
 # Water level
-water_img = pygame.image.load(r"assets\pngtree-red-soda-cup-with-straw-for-cold-drinks-isolated-on-transparent-png-image_15841663.png").convert_alpha()
+water_img = pygame.image.load(os.path.join("assets","pngtree-red-soda-cup-with-straw-for-cold-drinks-isolated-on-transparent-png-image_15841663.png")).convert_alpha()
 water_img = pygame.transform.scale_by(water_img, 0.5)
 water_pos = pygame.Vector2(10,100)
 water_level = 100
@@ -59,7 +59,7 @@ WATER_LEVEL_MAX = 100
 GRAVITY_ACC = 10*9.8
 BORGOR_MAX_X_VEL = 50
 
-borgor_img = pygame.image.load(r"assets\pngtree-juicy-burgers-with-a-transparent-background-png-image_9002761.png").convert_alpha()
+borgor_img = pygame.image.load(os.path.join("assets","pngtree-juicy-burgers-with-a-transparent-background-png-image_9002761.png")).convert_alpha()
 borgor_img = pygame.transform.scale_by(borgor_img, 0.1)
 borgor_vel = pygame.Vector2(0,0)
 borgor_pos = pygame.Vector2(0,0)
@@ -84,7 +84,7 @@ next_bg_timer = 0
 BG_COOLDOWN = 6
 
 # JAISON
-jaison_img = pygame.transform.scale_by(pygame.image.load(r"assets\jaison_front.png").convert_alpha(), 0.25)
+jaison_img = pygame.transform.scale_by(pygame.image.load(os.path.join("assets","jaison_front.png")).convert_alpha(), 0.25)
 jaison_pos = pygame.Vector2(0,0)
 JAISON_DEFAULT_SCALE = 0.1
 JAISON_DEFAULT_ROT = 0
